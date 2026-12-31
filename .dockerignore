@@ -1,0 +1,8 @@
+**/target
+**/data
+*.zip
+postman
+*.docx
+*.md
+.git
+web

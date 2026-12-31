@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoyaTN · Agence de voyages en ligne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="#/">Voya<span>TN</span></a>
+      <button id="menu" class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+      <nav id="nav"></nav>
+    </div>
+  </header>
+  <main id="page"></main>
+  <footer class="pied">
+    <div class="conteneur">
+      <div>
+        <a class="logo" href="#/">Voya<span>TN</span></a>
+        <p>Composez votre voyage en une seule réservation : vol, hôtel et voiture.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <a href="#/offres">Destinations</a>
+        <a href="#/simulateur">Simulateur</a>
+        <a href="#/favoris">Mes favoris</a>
+        <a href="#/contact">Contact &amp; FAQ</a>
+      </div>
+      <div>
+        <h4>Nous joindre</h4>
+        <span>contact@voyatn.tn</span>
+        <span>Hammam Sousse, Tunisie</span>
+      </div>
+      <small>© VoyaTN · Projet SOA et Services Web (agence fictive, paiements simulés)</small>
+    </div>
+  </footer>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="modale" class="modale" hidden></div>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/voyages.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://agence.tn/facturation" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://agence.tn/facturation">
+
+<xs:element name="FactureFault" type="tns:FactureFault"/>
+
+<xs:element name="consulterFacture" type="tns:consulterFacture"/>
+
+<xs:element name="consulterFactureResponse" type="tns:consulterFactureResponse"/>
+
+<xs:element name="genererFacture" type="tns:genererFacture"/>
+
+<xs:element name="genererFactureResponse" type="tns:genererFactureResponse"/>
+
+<xs:complexType name="consulterFacture">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consulterFactureResponse">
+<xs:sequence>
+<xs:element name="facture" type="tns:facture" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="facture">
+<xs:sequence>
+<xs:element name="id" type="xs:long" minOccurs="0"/>
+<xs:element name="numero" type="xs:string" minOccurs="0"/>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="clientEmail" type="xs:string" minOccurs="0"/>
+<xs:element name="libelle" type="xs:string" minOccurs="0"/>
+<xs:element name="montant" type="xs:decimal" minOccurs="0"/>
+<xs:element name="dateEmission" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="FactureFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="genererFacture">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="clientEmail" type="xs:string" minOccurs="0"/>
+<xs:element name="libelle" type="xs:string" minOccurs="0"/>
+<xs:element name="montant" type="xs:decimal" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="genererFactureResponse">
+<xs:sequence>
+<xs:element name="facture" type="tns:facture" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

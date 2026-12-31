@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://agence.tn/vol" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://agence.tn/vol">
+
+<xs:element name="VolFault" type="tns:VolFault"/>
+
+<xs:element name="annulerReservation" type="tns:annulerReservation"/>
+
+<xs:element name="annulerReservationResponse" type="tns:annulerReservationResponse"/>
+
+<xs:element name="confirmerReservation" type="tns:confirmerReservation"/>
+
+<xs:element name="confirmerReservationResponse" type="tns:confirmerReservationResponse"/>
+
+<xs:element name="rechercherVols" type="tns:rechercherVols"/>
+
+<xs:element name="rechercherVolsResponse" type="tns:rechercherVolsResponse"/>
+
+<xs:element name="reserverVol" type="tns:reserverVol"/>
+
+<xs:element name="reserverVolResponse" type="tns:reserverVolResponse"/>
+
+<xs:complexType name="rechercherVols">
+<xs:sequence>
+<xs:element name="depart" type="xs:string" minOccurs="0"/>
+<xs:element name="destination" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="rechercherVolsResponse">
+<xs:sequence>
+<xs:element name="vol" type="tns:vol" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="vol">
+<xs:sequence>
+<xs:element name="id" type="xs:long" minOccurs="0"/>
+<xs:element name="numero" type="xs:string" minOccurs="0"/>
+<xs:element name="depart" type="xs:string" minOccurs="0"/>
+<xs:element name="destination" type="xs:string" minOccurs="0"/>
+<xs:element name="dateDepart" type="xs:string" minOccurs="0"/>
+<xs:element name="prix" type="xs:decimal" minOccurs="0"/>
+<xs:element name="placesDisponibles" type="xs:int"/>
+<xs:element name="panneConfirmation" type="xs:boolean"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="annulerReservation">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="annulerReservationResponse">
+<xs:sequence>
+<xs:element name="reservation" type="tns:reservationVol" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="reservationVol">
+<xs:sequence>
+<xs:element name="id" type="xs:long" minOccurs="0"/>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="volId" type="xs:long" minOccurs="0"/>
+<xs:element name="places" type="xs:int"/>
+<xs:element name="montant" type="xs:decimal" minOccurs="0"/>
+<xs:element name="statut" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="VolFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="reserverVol">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="volId" type="xs:long"/>
+<xs:element name="places" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="reserverVolResponse">
+<xs:sequence>
+<xs:element name="reservation" type="tns:reservationVol" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="confirmerReservation">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="confirmerReservationResponse">
+<xs:sequence>
+<xs:element name="reservation" type="tns:reservationVol" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

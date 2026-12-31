@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>tn.agence</groupId><artifactId>agence-voyage</artifactId><version>1.0</version></parent>
+  <artifactId>voyage-service</artifactId>
+  <dependencies>
+    <dependency><groupId>tn.agence</groupId><artifactId>commun</artifactId></dependency>
+    <dependency><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-rt</artifactId></dependency>
+    <dependency><groupId>com.rabbitmq</groupId><artifactId>amqp-client</artifactId></dependency>
+  </dependencies>
+  <build>
+    <resources>
+      <resource><directory>src/main/resources</directory></resource>
+      <!-- Les WSDL figés des services hérités sont embarqués dans le jar -->
+      <resource><directory>${project.basedir}/../wsdl</directory><targetPath>wsdl</targetPath></resource>
+    </resources>
+    <plugins>
+      <!-- Génère les clients SOAP (stubs) à partir des WSDL, sans dépendre du code des serveurs -->
+      <plugin>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-maven-plugin</artifactId>
+        <version>${jaxws.version}</version>
+        <configuration><wsdlDirectory>${project.basedir}/../wsdl</wsdlDirectory></configuration>
+        <executions>
+          <execution>
+            <id>vol</id><goals><goal>wsimport</goal></goals>
+            <configuration><wsdlFiles><wsdlFile>vol.wsdl</wsdlFile></wsdlFiles><packageName>tn.agence.voyage.soap.vol</packageName></configuration>
+          </execution>
+          <execution>
+            <id>paiement</id><goals><goal>wsimport</goal></goals>
+            <configuration><wsdlFiles><wsdlFile>paiement.wsdl</wsdlFile></wsdlFiles><packageName>tn.agence.voyage.soap.paiement</packageName></configuration>
+          </execution>
+          <execution>
+            <id>facturation</id><goals><goal>wsimport</goal></goals>
+            <configuration><wsdlFiles><wsdlFile>facturation.wsdl</wsdlFile></wsdlFiles><packageName>tn.agence.voyage.soap.facturation</packageName></configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

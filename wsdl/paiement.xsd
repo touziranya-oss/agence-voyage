@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://agence.tn/paiement" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://agence.tn/paiement">
+
+<xs:element name="CarteInvalideFault" type="tns:CarteInvalideFault"/>
+
+<xs:element name="FondsInsuffisantFault" type="tns:FondsInsuffisantFault"/>
+
+<xs:element name="annulerPaiement" type="tns:annulerPaiement"/>
+
+<xs:element name="annulerPaiementResponse" type="tns:annulerPaiementResponse"/>
+
+<xs:element name="autoriserPaiement" type="tns:autoriserPaiement"/>
+
+<xs:element name="autoriserPaiementResponse" type="tns:autoriserPaiementResponse"/>
+
+<xs:element name="consulterStatut" type="tns:consulterStatut"/>
+
+<xs:element name="consulterStatutResponse" type="tns:consulterStatutResponse"/>
+
+<xs:complexType name="consulterStatut">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consulterStatutResponse">
+<xs:sequence>
+<xs:element name="paiement" type="tns:paiement" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="paiement">
+<xs:sequence>
+<xs:element name="id" type="xs:long" minOccurs="0"/>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="transactionId" type="xs:string" minOccurs="0"/>
+<xs:element name="carteFin" type="xs:string" minOccurs="0"/>
+<xs:element name="montant" type="xs:decimal" minOccurs="0"/>
+<xs:element name="statut" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="autoriserPaiement">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+<xs:element name="numeroCarte" type="xs:string" minOccurs="0"/>
+<xs:element name="montant" type="xs:decimal" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="autoriserPaiementResponse">
+<xs:sequence>
+<xs:element name="paiement" type="tns:paiement" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="CarteInvalideFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="FondsInsuffisantFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="annulerPaiement">
+<xs:sequence>
+<xs:element name="reference" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="annulerPaiementResponse">
+<xs:sequence>
+<xs:element name="paiement" type="tns:paiement" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

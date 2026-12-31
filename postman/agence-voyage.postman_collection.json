@@ -1,0 +1,3956 @@
+{
+  "info": {
+    "name": "Agence de voyages en ligne",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "clientUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "volUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "hotelUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "voitureUrl",
+      "value": "http://localhost:8084"
+    },
+    {
+      "key": "paiementUrl",
+      "value": "http://localhost:8085"
+    },
+    {
+      "key": "facturationUrl",
+      "value": "http://localhost:8086"
+    },
+    {
+      "key": "voyageUrl",
+      "value": "http://localhost:8087"
+    },
+    {
+      "key": "notificationUrl",
+      "value": "http://localhost:8088"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get(\"run\")) { pm.collectionVariables.set(\"run\", Date.now().toString()); }"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0 - Santé et WSDL",
+      "item": [
+        {
+          "name": "Santé client",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{clientUrl}}/diagnostic/sante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = UP\", () => pm.expect(j.statut).to.eql(\"UP\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"run\", Date.now().toString());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Santé hotel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/diagnostic/sante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = UP\", () => pm.expect(j.statut).to.eql(\"UP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Santé voiture",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/diagnostic/sante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = UP\", () => pm.expect(j.statut).to.eql(\"UP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Santé voyage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voyageUrl}}/diagnostic/sante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = UP\", () => pm.expect(j.statut).to.eql(\"UP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Santé notification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationUrl}}/diagnostic/sante"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = UP\", () => pm.expect(j.statut).to.eql(\"UP\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "WSDL vol",
+          "request": {
+            "method": "GET",
+            "url": "{{volUrl}}/vol?wsdl"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"WSDL\", () => pm.expect(pm.response.text()).to.include(\"definitions\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "WSDL paiement",
+          "request": {
+            "method": "GET",
+            "url": "{{paiementUrl}}/paiement?wsdl"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"WSDL\", () => pm.expect(pm.response.text()).to.include(\"definitions\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "WSDL facturation",
+          "request": {
+            "method": "GET",
+            "url": "{{facturationUrl}}/facturation?wsdl"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"WSDL\", () => pm.expect(pm.response.text()).to.include(\"definitions\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 - client-service",
+      "item": [
+        {
+          "name": "Inscription (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test Newman\",\n  \"email\": \"test{{run}}@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.role = CLIENT\", () => pm.expect(j.role).to.eql(\"CLIENT\"));",
+                  "pm.test(\"mot de passe jamais renvoy\\u00e9\", () => pm.expect(!JSON.stringify(j).includes('secret123') && j.motDePasseHache === undefined).to.be.true);",
+                  "pm.collectionVariables.set(\"clientId\", j.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E-mail déjà utilisé (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test Newman\",\n  \"email\": \"test{{run}}@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E-mail invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"X\",\n  \"email\": \"abc\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "JSON mal formé (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{ pas du json"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion du nouveau client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test{{run}}@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"jeton re\\u00e7u\", () => pm.expect(j.token.length > 20).to.be.true);",
+                  "pm.collectionVariables.set(\"token\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@agence.tn\",\n  \"motDePasse\": \"admin123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"jeton re\\u00e7u\", () => pm.expect(j.token.length > 20).to.be.true);",
+                  "pm.collectionVariables.set(\"admin\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion sami",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sami@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"jeton re\\u00e7u\", () => pm.expect(j.token.length > 20).to.be.true);",
+                  "pm.collectionVariables.set(\"sami\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion facture.retry",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"facture.retry@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"jeton re\\u00e7u\", () => pm.expect(j.token.length > 20).to.be.true);",
+                  "pm.collectionVariables.set(\"retry\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Connexion facture.panne",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"facture.panne@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"jeton re\\u00e7u\", () => pm.expect(j.token.length > 20).to.be.true);",
+                  "pm.collectionVariables.set(\"panne\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mauvais mot de passe (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sami@demo.tn\",\n  \"motDePasse\": \"faux123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consulter mon compte",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/{{clientId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.nom = Test Newman\", () => pm.expect(j.nom).to.eql(\"Test Newman\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sans jeton (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{clientUrl}}/clients/{{clientId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compte d'un autre (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Client inconnu (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Liste (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"liste\", () => pm.expect(j.length >= 4).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/{{clientId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Nom Modifié\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.nom = Nom Modifi\\u00e9\", () => pm.expect(j.nom).to.eql(\"Nom Modifi\\u00e9\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier : mot de passe trop court (400)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/{{clientId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motDePasse\": \"1\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer un compte à supprimer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{clientUrl}}/clients",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Temp\",\n  \"email\": \"temp{{run}}@demo.tn\",\n  \"motDePasse\": \"secret123\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"aSupprimer\", j.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/{{aSupprimer}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Déjà supprimé (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{clientUrl}}/clients/{{aSupprimer}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Erreur interne simulée (500)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{clientUrl}}/diagnostic/erreur"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 500\", () => pm.response.to.have.status(500));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.code = 500\", () => pm.expect(j.code).to.eql(500));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 - hotel-service",
+      "item": [
+        {
+          "name": "Liste",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"au moins 4\", () => pm.expect(j.length >= 4).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtre par ville",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels?ville=Paris"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"uniquement Paris\", () => pm.expect(j.every(x => x.ville === 'Paris')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inconnu (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer sans jeton (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixNuit\": 50,\n  \"chambresDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer par un client (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixNuit\": 50,\n  \"chambresDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixNuit\": 50,\n  \"chambresDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"itemId\", j.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixNuit\": 50,\n  \"chambresDisponibles\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.chambresDisponibles = 1\", () => pm.expect(j.chambresDisponibles).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réserver (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-hotel-{{run}}\",\n  \"hotelId\": {{itemId}},\n  \"nuits\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = RESERVEE\", () => pm.expect(j.statut).to.eql(\"RESERVEE\"));",
+                  "pm.test(\"j.montant = 150\", () => pm.expect(j.montant).to.eql(150));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Même référence : idempotent (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-hotel-{{run}}\",\n  \"hotelId\": {{itemId}},\n  \"nuits\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = RESERVEE\", () => pm.expect(j.statut).to.eql(\"RESERVEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock décompté une seule fois",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.chambresDisponibles = 0\", () => pm.expect(j.chambresDisponibles).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complet (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-hotel-{{run}}-b\",\n  \"hotelId\": {{itemId}},\n  \"nuits\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer avec réservation active (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{hotelUrl}}/reservations/T-hotel-{{run}}/confirmation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRMEE\", () => pm.expect(j.statut).to.eql(\"CONFIRMEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{hotelUrl}}/reservations/T-hotel-{{run}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULEE\", () => pm.expect(j.statut).to.eql(\"ANNULEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler 2 fois : idempotent",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{hotelUrl}}/reservations/T-hotel-{{run}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULEE\", () => pm.expect(j.statut).to.eql(\"ANNULEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock rendu une seule fois",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.chambresDisponibles = 1\", () => pm.expect(j.chambresDisponibles).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réserver une référence annulée (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-hotel-{{run}}\",\n  \"hotelId\": {{itemId}},\n  \"nuits\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmer une référence inconnue (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{hotelUrl}}/reservations/INCONNUE/confirmation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réservation invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{hotelUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"x\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer 2 fois (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{hotelUrl}}/hotels/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 - voiture-service",
+      "item": [
+        {
+          "name": "Liste",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/voitures"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"au moins 4\", () => pm.expect(j.length >= 4).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtre par ville",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/voitures?ville=Paris"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"uniquement Paris\", () => pm.expect(j.every(x => x.ville === 'Paris')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inconnu (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/voitures/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer sans jeton (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modele\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixJour\": 50,\n  \"vehiculesDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer par un client (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modele\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixJour\": 50,\n  \"vehiculesDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modele\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Créer (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modele\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixJour\": 50,\n  \"vehiculesDisponibles\": 2\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"itemId\", j.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Modifier (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modele\": \"Test {{run}}\",\n  \"ville\": \"Sfax\",\n  \"prixJour\": 50,\n  \"vehiculesDisponibles\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.vehiculesDisponibles = 1\", () => pm.expect(j.vehiculesDisponibles).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réserver (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-voiture-{{run}}\",\n  \"voitureId\": {{itemId}},\n  \"jours\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = RESERVEE\", () => pm.expect(j.statut).to.eql(\"RESERVEE\"));",
+                  "pm.test(\"j.montant = 150\", () => pm.expect(j.montant).to.eql(150));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Même référence : idempotent (200)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-voiture-{{run}}\",\n  \"voitureId\": {{itemId}},\n  \"jours\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = RESERVEE\", () => pm.expect(j.statut).to.eql(\"RESERVEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock décompté une seule fois",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.vehiculesDisponibles = 0\", () => pm.expect(j.vehiculesDisponibles).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Complet (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-voiture-{{run}}-b\",\n  \"voitureId\": {{itemId}},\n  \"jours\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer avec réservation active (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{voitureUrl}}/reservations/T-voiture-{{run}}/confirmation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRMEE\", () => pm.expect(j.statut).to.eql(\"CONFIRMEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{voitureUrl}}/reservations/T-voiture-{{run}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULEE\", () => pm.expect(j.statut).to.eql(\"ANNULEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler 2 fois : idempotent",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{voitureUrl}}/reservations/T-voiture-{{run}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULEE\", () => pm.expect(j.statut).to.eql(\"ANNULEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock rendu une seule fois",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.vehiculesDisponibles = 1\", () => pm.expect(j.vehiculesDisponibles).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réserver une référence annulée (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"T-voiture-{{run}}\",\n  \"voitureId\": {{itemId}},\n  \"jours\": 3\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmer une référence inconnue (404)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{voitureUrl}}/reservations/INCONNUE/confirmation"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Réservation invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voitureUrl}}/reservations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"x\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer 2 fois (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voitureUrl}}/voitures/{{itemId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 - Services SOAP",
+      "item": [
+        {
+          "name": "vol : rechercherVols",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:rechercherVols><destination>Paris</destination></ns:rechercherVols>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient TU712\", () => pm.expect(pm.response.text()).to.include(\"TU712\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vol : reserverVol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:reserverVol><reference>S-{{run}}</reference><volId>1</volId><places>2</places></ns:reserverVol>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient RESERVEE\", () => pm.expect(pm.response.text()).to.include(\"RESERVEE\"));",
+                  "pm.test(\"contient <montant>900\", () => pm.expect(pm.response.text()).to.include(\"<montant>900\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vol : reserverVol (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:reserverVol><reference>S-{{run}}</reference><volId>1</volId><places>2</places></ns:reserverVol>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient RESERVEE\", () => pm.expect(pm.response.text()).to.include(\"RESERVEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vol : confirmerReservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:confirmerReservation><reference>S-{{run}}</reference></ns:confirmerReservation>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient CONFIRMEE\", () => pm.expect(pm.response.text()).to.include(\"CONFIRMEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vol : annulerReservation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:annulerReservation><reference>S-{{run}}</reference></ns:annulerReservation>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient ANNULEE\", () => pm.expect(pm.response.text()).to.include(\"ANNULEE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "vol : vol complet (VolFault)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{volUrl}}/vol",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/vol\">\n  <soapenv:Body>\n    <ns:reserverVol><reference>S-{{run}}-c</reference><volId>3</volId><places>1</places></ns:reserverVol>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"contient VolFault\", () => pm.expect(pm.response.text()).to.include(\"VolFault\"));",
+                  "pm.test(\"contient Plus assez de places\", () => pm.expect(pm.response.text()).to.include(\"Plus assez de places\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : autoriserPaiement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:autoriserPaiement><reference>S-{{run}}</reference><numeroCarte>4111111111111111</numeroCarte><montant>100</montant></ns:autoriserPaiement>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient AUTORISE\", () => pm.expect(pm.response.text()).to.include(\"AUTORISE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : autoriserPaiement (idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:autoriserPaiement><reference>S-{{run}}</reference><numeroCarte>4111111111111111</numeroCarte><montant>100</montant></ns:autoriserPaiement>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient AUTORISE\", () => pm.expect(pm.response.text()).to.include(\"AUTORISE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : consulterStatut",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>S-{{run}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient AUTORISE\", () => pm.expect(pm.response.text()).to.include(\"AUTORISE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : annulerPaiement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:annulerPaiement><reference>S-{{run}}</reference></ns:annulerPaiement>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient ANNULE\", () => pm.expect(pm.response.text()).to.include(\"ANNULE\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : CarteInvalideFault",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:autoriserPaiement><reference>S-{{run}}-i</reference><numeroCarte>1234567890123456</numeroCarte><montant>100</montant></ns:autoriserPaiement>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"contient CarteInvalideFault\", () => pm.expect(pm.response.text()).to.include(\"CarteInvalideFault\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : FondsInsuffisantFault",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:autoriserPaiement><reference>S-{{run}}-f</reference><numeroCarte>4000000000000002</numeroCarte><montant>100</montant></ns:autoriserPaiement>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"contient FondsInsuffisantFault\", () => pm.expect(pm.response.text()).to.include(\"FondsInsuffisantFault\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "paiement : statut inconnu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>JAMAIS-VU</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient INCONNU\", () => pm.expect(pm.response.text()).to.include(\"INCONNU\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "facturation : genererFacture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{facturationUrl}}/facturation",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/facturation\">\n  <soapenv:Body>\n    <ns:genererFacture><reference>S-{{run}}</reference><clientEmail>sami@demo.tn</clientEmail><libelle>Test</libelle><montant>100</montant></ns:genererFacture>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient FAC-\", () => pm.expect(pm.response.text()).to.include(\"FAC-\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "facturation : consulterFacture",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{facturationUrl}}/facturation",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/facturation\">\n  <soapenv:Body>\n    <ns:consulterFacture><reference>S-{{run}}</reference></ns:consulterFacture>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient FAC-\", () => pm.expect(pm.response.text()).to.include(\"FAC-\"));",
+                  "pm.test(\"contient sami@demo.tn\", () => pm.expect(pm.response.text()).to.include(\"sami@demo.tn\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "facturation : introuvable (FactureFault)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{facturationUrl}}/facturation",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/facturation\">\n  <soapenv:Body>\n    <ns:consulterFacture><reference>JAMAIS-VU</reference></ns:consulterFacture>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 500\", () => pm.response.to.have.status(500));",
+                  "pm.test(\"contient FactureFault\", () => pm.expect(pm.response.text()).to.include(\"FactureFault\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 - Saga : succès, idempotence, erreurs d'entrée",
+      "item": [
+        {
+          "name": "Offres de vols (façade REST)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{voyageUrl}}/offres/vols?destination=Paris"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"TU712\", () => pm.expect(j.some(v => v.numero === 'TU712')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Voyage réussi (201 CONFIRME)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "cle-{{run}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"j.montantTotal = 930\", () => pm.expect(j.montantTotal).to.eql(930));",
+                  "pm.test(\"facture\", () => pm.expect(j.factureNumero.startsWith('FAC-')).to.be.true);",
+                  "pm.test(\"journal : \\u00c9v\\u00e9nement VoyageConfirme publi\\u00e9\", () => pm.expect(j.journal.some(e => e.includes(\"\\u00c9v\\u00e9nement VoyageConfirme publi\\u00e9\"))).to.be.true);",
+                  "pm.collectionVariables.set(\"okId\", j.id);",
+                  "pm.collectionVariables.set(\"okRef\", j.reference);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Même Idempotency-Key (200, même voyage)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "cle-{{run}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"m\\u00eame id\", () => pm.expect(j.id == pm.collectionVariables.get('okId')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Même clé, autre demande (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "cle-{{run}}"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 2,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consulter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lister mes voyages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"liste non vide\", () => pm.expect(j.length >= 1).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Facture (SOAP consulterFacture)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}/facture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"montant\", () => pm.expect(j.montant === 930).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notification envoyée",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationUrl}}/notifications?reference={{okRef}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.length = 1\", () => pm.expect(j.length).to.eql(1));",
+                  "pm.test(\"destinataire\", () => pm.expect(j[0].destinataire.startsWith('test')).to.be.true);"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 4000);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Champs manquants (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sans jeton (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Voyage inconnu (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/999999"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Voyage d'un autre client (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{sami}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reprise par un client (403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}/reprise"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reprise d'un voyage confirmé (409)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}/reprise"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler le voyage (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.test(\"journal : Compensation annulerPaiement : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Annuler 2 fois : idempotent",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{okId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 - Saga : échecs et compensations",
+      "item": [
+        {
+          "name": "Stock hôtel 1 avant",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"stockAvant\", j.chambresDisponibles);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Vol complet -> ANNULE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 3,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : R\\u00e9servation vol : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"R\\u00e9servation vol : \\u00c9CHEC\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Hôtel complet -> vol annulé",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 3,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : R\\u00e9servation h\\u00f4tel : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"R\\u00e9servation h\\u00f4tel : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Voiture complète -> vol et hôtel annulés",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 3,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : R\\u00e9servation voiture : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"R\\u00e9servation voiture : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fonds insuffisants",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000002\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Paiement : REFUS\\u00c9 (Fonds insuffisants)\", () => pm.expect(j.journal.some(e => e.includes(\"Paiement : REFUS\\u00c9 (Fonds insuffisants)\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Carte invalide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000069\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Paiement : REFUS\\u00c9\", () => pm.expect(j.journal.some(e => e.includes(\"Paiement : REFUS\\u00c9\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmation vol en panne",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 4,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Confirmation : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Confirmation : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulerPaiement : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "-> vérifier paiement ANNULE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>{{voyageRef}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient <statut>ANNULE</statut>\", () => pm.expect(pm.response.text()).to.include(\"<statut>ANNULE</statut>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmation hôtel en panne",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 4,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Confirmation : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Confirmation : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulerPaiement : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "-> vérifier paiement ANNULE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>{{voyageRef}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient <statut>ANNULE</statut>\", () => pm.expect(pm.response.text()).to.include(\"<statut>ANNULE</statut>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Confirmation voiture en panne",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 4,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Confirmation : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Confirmation : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulerPaiement : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "-> vérifier paiement ANNULE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>{{voyageRef}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient <statut>ANNULE</statut>\", () => pm.expect(pm.response.text()).to.include(\"<statut>ANNULE</statut>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stock hôtel 1 inchangé après les échecs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{hotelUrl}}/hotels/1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"stock rendu\", () => pm.expect(j.chambresDisponibles == pm.collectionVariables.get('stockAvant')).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Aucune notification pour un voyage annulé",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationUrl}}/notifications?reference={{voyageRef}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.length = 0\", () => pm.expect(j.length).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "7 - Saga : timeouts, reprises, traitement manuel",
+      "item": [
+        {
+          "name": "Timeout, paiement déjà fait -> consulterStatut -> CONFIRME",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000119\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : consulterStatut : AUTORISE\", () => pm.expect(j.journal.some(e => e.includes(\"consulterStatut : AUTORISE\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Timeout au 1er essai -> nouvelle tentative -> CONFIRME",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000135\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : consulterStatut : INCONNU\", () => pm.expect(j.journal.some(e => e.includes(\"consulterStatut : INCONNU\"))).to.be.true);",
+                  "pm.test(\"journal : essai 2\", () => pm.expect(j.journal.some(e => e.includes(\"essai 2\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Banque muette -> TRAITEMENT_MANUEL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000127\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = TRAITEMENT_MANUEL\", () => pm.expect(j.statut).to.eql(\"TRAITEMENT_MANUEL\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : essai 2\", () => pm.expect(j.journal.some(e => e.includes(\"essai 2\"))).to.be.true);",
+                  "pm.test(\"journal : TRAITEMENT_MANUEL\", () => pm.expect(j.journal.some(e => e.includes(\"TRAITEMENT_MANUEL\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reprise : paiement jamais fait -> ANNULE",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{voyageId}}/reprise"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.test(\"journal : Compensation annulation h\\u00f4tel : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation h\\u00f4tel : OK\"))).to.be.true);",
+                  "pm.test(\"journal : Compensation annulation vol : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulation vol : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compensation en échec -> TRAITEMENT_MANUEL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 4,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4000000000000143\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = TRAITEMENT_MANUEL\", () => pm.expect(j.statut).to.eql(\"TRAITEMENT_MANUEL\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Compensation annulerPaiement, essai 3 : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement, essai 3 : \\u00c9CHEC\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "-> vérifier paiement AUTORISE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>{{voyageRef}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient <statut>AUTORISE</statut>\", () => pm.expect(pm.response.text()).to.include(\"<statut>AUTORISE</statut>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reprise de l'annulation -> ANNULE",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{voyageId}}/reprise"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = ANNULE\", () => pm.expect(j.statut).to.eql(\"ANNULE\"));",
+                  "pm.test(\"journal : Compensation annulerPaiement : OK\", () => pm.expect(j.journal.some(e => e.includes(\"Compensation annulerPaiement : OK\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "-> vérifier paiement ANNULE",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "text/xml; charset=utf-8"
+              }
+            ],
+            "url": "{{paiementUrl}}/paiement",
+            "body": {
+              "mode": "raw",
+              "raw": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ns=\"http://agence.tn/paiement\">\n  <soapenv:Body>\n    <ns:consulterStatut><reference>{{voyageRef}}</reference></ns:consulterStatut>\n  </soapenv:Body>\n</soapenv:Envelope>"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"contient <statut>ANNULE</statut>\", () => pm.expect(pm.response.text()).to.include(\"<statut>ANNULE</statut>\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Facturation : 2e essai réussi -> CONFIRME",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{retry}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Facturation, essai 1 : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Facturation, essai 1 : \\u00c9CHEC\"))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Facturation en panne -> TRAITEMENT_MANUEL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{panne}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"volId\": 1,\n  \"hotelId\": 1,\n  \"voitureId\": 1,\n  \"nombreNuits\": 3,\n  \"passagers\": 1,\n  \"numeroCarte\": \"4111111111111111\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = TRAITEMENT_MANUEL\", () => pm.expect(j.statut).to.eql(\"TRAITEMENT_MANUEL\"));",
+                  "pm.collectionVariables.set(\"voyageId\", j.id);",
+                  "pm.collectionVariables.set(\"voyageRef\", j.reference);",
+                  "pm.test(\"journal : Facturation, essai 2 : \\u00c9CHEC\", () => pm.expect(j.journal.some(e => e.includes(\"Facturation, essai 2 : \\u00c9CHEC\"))).to.be.true);",
+                  "pm.test(\"r\\u00e9servations conserv\\u00e9es\", () => pm.expect(j.volReserve && j.paiementConfirme).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Facture pas encore générée (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{panne}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{voyageId}}/facture"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reprise de la facturation -> CONFIRME",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{voyageUrl}}/voyages/{{voyageId}}/reprise"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.statut = CONFIRME\", () => pm.expect(j.statut).to.eql(\"CONFIRME\"));",
+                  "pm.test(\"facture\", () => pm.expect(!!j.factureNumero).to.be.true);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "8 - Contact (notification-service)",
+      "item": [
+        {
+          "name": "Envoyer un message (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notificationUrl}}/contact",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Newman\",\n  \"email\": \"newman@demo.tn\",\n  \"sujet\": \"Test\",\n  \"message\": \"Bonjour\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.traite = False\", () => pm.expect(j.traite).to.eql(false));",
+                  "pm.collectionVariables.set(\"msgId\", j.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Message vide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{notificationUrl}}/contact",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Newman\",\n  \"email\": \"newman@demo.tn\",\n  \"sujet\": \"Test\",\n  \"message\": \"\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire sans jeton (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{notificationUrl}}/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire avec un client (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{notificationUrl}}/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Lire (admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notificationUrl}}/messages"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"contient le message\", () => pm.expect(j.some(m => m.id == pm.collectionVariables.get('msgId'))).to.be.true);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Marquer traité (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notificationUrl}}/messages/{{msgId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"j.traite = True\", () => pm.expect(j.traite).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Supprimer (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notificationUrl}}/messages/{{msgId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Déjà supprimé (404)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin}}"
+              }
+            ],
+            "url": "{{notificationUrl}}/messages/{{msgId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
